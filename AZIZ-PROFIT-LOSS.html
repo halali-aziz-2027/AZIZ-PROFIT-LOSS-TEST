@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101c2c">
+<title>AZIZ | ذاكرة المكاسب والخسائر</title>
+<style>
+:root{color-scheme:dark;--bg:#101c2c;--panel:#172940;--field:#0c192a;--gold:#edc16c;--line:#806a40;--text:#f1f5fa;--muted:#aebccc;--green:#46da87;--red:#ff7777;--radius:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.6}
+main{max-width:960px;margin:auto;padding:24px 16px 48px;padding-bottom:max(48px,env(safe-area-inset-bottom))}
+header{text-align:center;padding:12px 0 23px}
+.brand{color:var(--gold);font-size:43px;letter-spacing:3px;font-weight:800;line-height:1.1}
+h1{font-size:24px;color:var(--gold);margin:12px 0 4px}
+.subtitle{color:var(--muted);font-size:14px;margin:0}
+h2{font-size:21px;color:var(--gold);margin:0 0 16px}
+.panel{border:1px solid #334258;background:var(--panel);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.controls{display:grid;gap:12px}
+.seg{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--gold);border:1px solid var(--line);background:#112239;border-radius:12px;padding:12px 11px;min-height:48px;font-weight:700;touch-action:manipulation}
+button:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.active,button.primary{background:var(--gold);border-color:var(--gold);color:#0c1828}
+button:disabled{opacity:.42;cursor:default}
+button.danger{color:var(--red);border-color:#825157}
+button.small{min-height:40px;font-size:14px;padding:7px 12px}
+.label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+input,select{width:100%;min-width:0;min-height:50px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text);font-size:17px}
+input::placeholder{color:#8798ac}
+input[type=date]{direction:ltr;text-align:center;appearance:none;-webkit-appearance:none;min-width:0}
+input[type=date]::-webkit-date-and-time-value{text-align:center}
+.date-hijri{display:grid;grid-template-columns:1fr 1.5fr 1.1fr;gap:8px}
+.date-hijri select{font-size:16px;padding-inline:7px}
+.date-pair{text-align:center;color:var(--muted);font-size:13px;margin-top:7px;overflow-wrap:anywhere}
+.nav{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px}
+.period-range{text-align:center;color:var(--gold);font-size:15px;font-weight:700;padding:2px}
+.net{text-align:center;border:1px solid var(--gold);border-radius:16px;background:var(--field);padding:22px 10px;margin-top:4px}
+.net .value{font-size:clamp(32px,7vw,54px);font-weight:800;letter-spacing:-1.3px;line-height:1.2;margin:8px 0;overflow-wrap:anywhere}
+.value,.money,.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tile{background:var(--field);border-radius:13px;padding:15px 8px;text-align:center;min-width:0}
+.tile .value{font-weight:800;font-size:clamp(19px,4.4vw,30px);margin-top:4px;overflow-wrap:anywhere}
+.profit{color:var(--green)} .loss{color:var(--red)} .neutral{color:var(--gold)}
+.form-grid{display:grid;gap:14px}
+.kind-choice{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kind-choice button[data-kind=profit]{color:var(--green);border-color:#32744e}
+.kind-choice button[data-kind=loss]{color:var(--red);border-color:#8a4c55}
+.kind-choice button[data-kind=profit].active{background:#153e30;border-color:var(--green)}
+.kind-choice button[data-kind=loss].active{background:#47242c;border-color:var(--red)}
+#save{width:100%;font-size:18px}
+.form-actions{display:flex;gap:8px}
+.status{font-size:14px;min-height:20px;color:var(--muted);margin:6px 0 0}
+.status.error,.warning{color:var(--red)}
+.warning{padding:12px;border:1px solid #98535b;background:#33222e;border-radius:12px;margin-bottom:12px;font-size:14px}
+.ledger-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.ledger-head h2{margin:0}
+#ledger{display:grid;gap:8px;margin-top:12px}
+.record{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,auto) auto;align-items:center;gap:9px;background:var(--field);padding:12px;border-radius:13px;border:1px solid #263a50}
+.record-symbol{font-weight:800;color:var(--text);font-size:17px;overflow-wrap:anywhere}
+.record-date{font-size:12px;line-height:1.5;color:var(--muted)}
+.record-value{font-weight:800;text-align:left;font-size:clamp(15px,3.5vw,23px);overflow-wrap:anywhere}
+.record-type{font-size:12px;text-align:left;color:var(--muted)}
+.record-actions{display:flex;gap:5px}
+.record-actions button{font-size:13px;min-height:40px;padding:7px 9px}
+.empty{color:var(--muted);text-align:center;padding:24px 8px;background:var(--field);border-radius:12px}
+.pagination{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;text-align:center;margin-top:12px}
+.backup{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:5px 8px}
+@media(min-width:700px){main{padding-inline:24px}.panel{padding:24px}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:1/-1}.controls{grid-template-columns:1fr 1fr}.controls .wide{grid-column:1/-1}}
+@media(max-width:440px){main{padding-inline:11px}.panel{padding:13px}.seg{gap:5px}.seg button{font-size:14px;padding-inline:4px}.record{grid-template-columns:minmax(0,1fr) minmax(80px,auto)}.record-actions{grid-column:1/-1;justify-content:flex-end}.brand{font-size:37px}.date-hijri{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">AZIZ</div><h1>ذاكرة المكاسب والخسائر</h1><p class="subtitle">سجل شخصي للعمليات بالدولار</p></header>
+<div id="storageWarning" class="warning" role="alert" hidden></div>
+<section class="panel" aria-label="ملخص المكاسب والخسائر">
+ <div class="controls">
+   <div class="wide"><span class="label">التقويم</span>
+     <div class="seg two" id="calendar">
+       <button type="button" data-cal="hijri">هجري · أم القرى</button>
+       <button type="button" data-cal="greg" class="active">ميلادي</button>
+     </div>
+     <p class="status error" id="calendarWarning" hidden>هذا المتصفح لا يدعم تقويم أم القرى. يمكن استخدام التاريخ الميلادي فقط.</p>
+   </div>
+   <div class="wide">
+     <div class="seg" id="period">
+       <button type="button" data-period="day" class="active">يومي</button>
+       <button type="button" data-period="week">أسبوعي</button>
+       <button type="button" data-period="month">شهري</button>
+       <button type="button" data-period="year">سنوي</button>
+     </div>
+   </div>
+   <div><span class="label">تاريخ الاستعراض</span><div id="refDateField"></div></div>
+   <div><span class="label">التنقل بين الفترات</span>
+      <div class="nav"><button type="button" id="previous">‹ السابقة</button><button type="button" id="today">اليوم</button><button type="button" id="next">التالية ›</button></div>
+   </div>
+   <div id="rangeLabel" class="period-range wide" aria-live="polite"></div>
+ </div>
+ <div class="net">
+   <span class="label">صافي المكاسب والخسائر</span>
+   <div class="value neutral" id="net" aria-live="polite">$0.00</div>
+ </div>
+ <div class="summary">
+   <div class="tile"><span class="label">إجمالي المكاسب</span><div class="value profit" id="sumProfit">$0.00</div></div>
+   <div class="tile"><span class="label">إجمالي الخسائر</span><div class="value loss" id="sumLoss">$0.00</div></div>
+   <div class="tile"><span class="label">العمليات الرابحة</span><div class="value profit" id="countProfit">0</div></div>
+   <div class="tile"><span class="label">العمليات الخاسرة</span><div class="value loss" id="countLoss">0</div></div>
+   <div class="tile"><span class="label">إجمالي العمليات</span><div class="value neutral" id="countTotal">0</div></div>
+   <div class="tile"><span class="label">نسبة العمليات الرابحة</span><div class="value neutral" id="winRate">—</div></div>
+ </div>
+</section>
+<section class="panel" id="entry">
+ <h2 id="entryTitle">إضافة عملية يدوية</h2>
+ <form id="entryForm" novalidate>
+   <div class="form-grid">
+      <div><span class="label">تاريخ العملية</span><div id="entryDateField"></div></div>
+      <div><label class="label" for="symbol">رمز السهم (اختياري)</label><input id="symbol" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="24" placeholder="ALTO"></div>
+      <div><span class="label">نوع العملية</span><div class="kind-choice" id="kind"><button type="button" class="active" data-kind="profit">＋ مكسب</button><button type="button" data-kind="loss">− خسارة</button></div></div>
+      <div><label class="label" for="amount">المبلغ بالدولار</label><input id="amount" dir="ltr" type="text" inputmode="decimal" maxlength="20" placeholder="0.00" autocomplete="off" required></div>
+      <div class="wide form-actions"><button id="save" class="primary" type="submit">حفظ العملية</button><button id="cancelEdit" type="button" hidden>إلغاء التعديل</button></div>
+   </div>
+   <div id="entryStatus" class="status" role="status"></div>
+ </form>
+</section>
+<section class="panel" aria-label="سجل العمليات">
+ <div class="ledger-head"><h2>سجل العمليات</h2><span id="ledgerCount" class="subtitle"></span></div>
+ <div class="seg three" id="filter">
+   <button type="button" data-filter="all" class="active">الجميع</button>
+   <button type="button" data-filter="profit">المكاسب</button>
+   <button type="button" data-filter="loss">الخسائر</button>
+ </div>
+ <div id="ledger"></div>
+ <div class="pagination" id="pagination" hidden><button type="button" id="pagePrev">السابق</button><span class="num" id="pageText"></span><button type="button" id="pageNext">التالي</button></div>
+</section>
+<section class="panel">
+ <h2>النسخة الاحتياطية</h2>
+ <div class="backup"><button type="button" id="backupExport">تنزيل نسخة احتياطية</button><button type="button" id="backupImport">استعادة نسخة</button></div>
+ <input type="file" id="backupFile" accept=".json,application/json" hidden>
+ <div id="backupStatus" class="status" role="status"></div>
+ <p class="subtitle">تُحفظ العمليات في هذا المتصفح على جهازك؛ احتفظ بنسخة احتياطية قبل مسح بياناته أو تغيير الجهاز.</p>
+</section>
+<footer>لا يحتاج إلى سيرفر أو اشتراك · الأسبوع من الاثنين إلى الأحد</footer>
+</main>
+<script>
+"use strict";
+(function(){
+const DAY=86400000, MIN="1900-01-01", MAX="2100-12-31", MAX_CENTS=100000000000, MAX_RECORDS=10000, PAGE_SIZE=20;
+const KEY="aziz.profitLoss.v1", PREF="aziz.profitLoss.calendar.v1";
+const $=id=>document.getElementById(id);
+const monthsH=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const pad=n=>String(n).padStart(2,"0");
+const iso=(y,m,d)=>String(y).padStart(4,"0")+"-"+pad(m)+"-"+pad(d);
+const serial=s=>Math.round(Date.parse(s+"T00:00:00Z")/DAY);
+const fromSerial=n=>new Date(n*DAY).toISOString().slice(0,10);
+const minS=serial(MIN),maxS=serial(MAX);
+function validIso(s){
+ if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<MIN||s>MAX)return false;
+ const n=serial(s);return Number.isFinite(n)&&fromSerial(n)===s;
+}
+function clampIso(s){return s<MIN?MIN:s>MAX?MAX:s}
+function addDays(s,n){return clampIso(fromSerial(serial(s)+n))}
+function gParts(s){const [y,m,d]=s.split("-").map(Number);return {y,m,d}}
+function todayISO(){
+ try{
+  const p=new Intl.DateTimeFormat("en-CA-u-ca-gregory-nu-latn",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"Asia/Riyadh"}).formatToParts(new Date());
+  const get=k=>Number(p.find(x=>x.type===k).value);
+  return clampIso(iso(get("year"),get("month"),get("day")));
+ }catch(e){const d=new Date();return clampIso(iso(d.getFullYear(),d.getMonth()+1,d.getDate()))}
+}
+let hFmt=null;
+try{
+ const f=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura-nu-latn",{calendar:"islamic-umalqura",numberingSystem:"latn",timeZone:"UTC",year:"numeric",month:"numeric",day:"numeric"});
+ if(f.resolvedOptions().calendar==="islamic-umalqura"&&typeof f.formatToParts==="function")hFmt=f;
+}catch(e){}
+const hCache=new Map();
+function hParts(s){
+ if(!hFmt)return null;
+ if(hCache.has(s))return hCache.get(s);
+ const p=hFmt.formatToParts(new Date(s+"T12:00:00Z"));
+ const get=k=>Number(p.find(x=>x.type===k).value);
+ const x={y:get("year"),m:get("month"),d:get("day")};hCache.set(s,x);return x;
+}
+function hKey(p){return p.y*10000+p.m*100+p.d}
+function hToIso(y,m,d){
+ if(!hFmt||![y,m,d].every(Number.isInteger)||m<1||m>12||d<1||d>30)return null;
+ const goal=hKey({y,m,d});
+ let a=minS-730,b=maxS+730;
+ while(a<=b){
+  const mid=Math.floor((a+b)/2),s=fromSerial(mid),key=hKey(hParts(s));
+  if(key===goal)return s;
+  if(key<goal)a=mid+1;else b=mid-1;
+ }
+ return null;
+}
+function hDays(y,m){return hToIso(y,m,30)?30:29}
+function gDays(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+function hText(s){const p=hParts(s);return p?p.d+" "+monthsH[p.m-1]+" "+p.y+" هـ":"—"}
+function gText(s){return s.replaceAll("-","/")}
+function dateText(s,calendar){return calendar==="hijri"?hText(s):gText(s)}
+function pairText(s){return hFmt?gText(s)+" م  |  "+hText(s):gText(s)+" م"}
+function shiftMonth(y,m,n){const count=y*12+m-1+n;return {y:Math.floor(count/12),m:((count%12)+12)%12+1}}
+function boundary(calendar,y,m,d){return calendar==="hijri"?hToIso(y,m,d):iso(y,m,d)}
+function bounds(ref,period,calendar){
+ if(period==="day")return [ref,ref];
+ if(period==="week"){
+   const a=serial(ref),dow=new Date(a*DAY).getUTCDay(),start=a-(dow+6)%7;
+   return [clampIso(fromSerial(start)),clampIso(fromSerial(start+6))];
+ }
+ const p=calendar==="hijri"?hParts(ref):gParts(ref);
+ const start=period==="year"?{y:p.y,m:1}:{y:p.y,m:p.m};
+ const end=shiftMonth(start.y,start.m,period==="year"?12:1);
+ const lo=boundary(calendar,start.y,start.m,1),hi=boundary(calendar,end.y,end.m,1);
+ return [clampIso(lo||MIN),clampIso(hi?fromSerial(serial(hi)-1):MAX)];
+}
+function shiftDate(ref,period,calendar,delta){
+ if(period==="day"||period==="week")return addDays(ref,delta*(period==="week"?7:1));
+ const p=calendar==="hijri"?hParts(ref):gParts(ref);
+ const q=shiftMonth(p.y,p.m,delta*(period==="year"?12:1));
+ if(q.y<1)return MIN;
+ const d=Math.min(p.d,calendar==="hijri"?hDays(q.y,q.m):gDays(q.y,q.m));
+ const s=boundary(calendar,q.y,q.m,d);
+ return s?clampIso(s):delta<0?MIN:MAX;
+}
+function normalizeDigits(s){return String(s).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/٫/g,".").trim()}
+function cents(s){
+ const v=normalizeDigits(s).replace(",",".");
+ if(!/^\d+(\.\d{1,2})?$/.test(v))return null;
+ const [a,b=""]=v.split(".");
+ const val=Number(a)*100+Number((b+"00").slice(0,2));
+ return Number.isSafeInteger(val)&&val>0&&val<=MAX_CENTS?val:null;
+}
+const moneyFmt=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
+function money(n){return moneyFmt.format(n/100)}
+function signedMoney(n){return (n>0?"+":n<0?"−":"")+money(Math.abs(n))}
+function totals(list){
+ let profit=0,loss=0,win=0,lose=0;
+ for(const r of list){if(r.kind==="profit"){profit+=r.cents;win++}else{loss+=r.cents;lose++}}
+ return {profit,loss,win,lose,total:list.length,net:profit-loss,rate:list.length?100*win/list.length:null}
+}
+function validateList(list){
+ if(!Array.isArray(list)||list.length>MAX_RECORDS)throw Error("invalid records");
+ const ids=new Set();
+ return list.map(r=>{
+  if(!r||typeof r.id!=="string"||!r.id||r.id.length>100||ids.has(r.id)||!validIso(r.date)||!["profit","loss"].includes(r.kind)||!Number.isSafeInteger(r.cents)||r.cents<=0||r.cents>MAX_CENTS||typeof r.symbol!=="string"||r.symbol.length>24||!Number.isSafeInteger(r.created)||r.created<0)throw Error("invalid record");
+  ids.add(r.id);return {id:r.id,date:r.date,kind:r.kind,cents:r.cents,symbol:r.symbol,created:r.created};
+ });
+}
+let records=[],storageOK=true,readBlocked=false,calendar="greg";
+function warnStorage(msg){$("storageWarning").textContent=msg;$("storageWarning").hidden=false}
+function load(){
+ try{
+  const probe=KEY+".probe";localStorage.setItem(probe,"1");localStorage.removeItem(probe);
+  const raw=localStorage.getItem(KEY);
+  if(raw!==null){
+    try{const doc=JSON.parse(raw);if(doc.version!==1)throw Error();records=validateList(doc.records)}
+    catch(e){readBlocked=true;storageOK=false;warnStorage("تعذر قراءة السجل المحفوظ؛ لن نكتب فوقه. يمكنك تسجيل العمليات مؤقتًا أو استعادة نسخة احتياطية.")}
+  }
+  const pref=localStorage.getItem(PREF);if(pref==="hijri"&&hFmt)calendar="hijri";
+ }catch(e){storageOK=false;warnStorage("الحفظ الدائم غير متاح في هذا المتصفح. العمليات ستبقى في هذه الجلسة فقط؛ نزّل نسخة احتياطية قبل الإغلاق.")}
+}
+function persist(){
+ if(readBlocked)return false;
+ try{localStorage.setItem(KEY,JSON.stringify({version:1,records}));storageOK=true;$("storageWarning").hidden=true;return true}
+ catch(e){storageOK=false;warnStorage("تعذر الحفظ على الجهاز. نزّل نسخة احتياطية قبل إغلاق هذه الصفحة.");return false}
+}
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function option(val,label){const el=node("option","",String(label));el.value=String(val);return el}
+function fill(select,values){select.replaceChildren(...values.map(([v,l])=>option(v,l)))}
+function dateField(root,label,onChange){
+ const g=node("input");g.type="date";g.min=MIN;g.max=MAX;g.lang="en-GB";g.setAttribute("aria-label",label+" الميلادي");
+ const h=node("div","date-hijri");
+ const hd=node("select"),hm=node("select"),hy=node("select");
+ hd.setAttribute("aria-label","اليوم الهجري");hm.setAttribute("aria-label","الشهر الهجري");hy.setAttribute("aria-label","السنة الهجرية");h.append(hd,hm,hy);
+ if(hFmt){
+  const y0=hParts(MIN).y,y1=hParts(MAX).y;
+  fill(hy,Array.from({length:y1-y0+1},(_,i)=>[y0+i,y0+i+" هـ"]));
+  fill(hm,monthsH.map((x,i)=>[i+1,x]));
+ }
+ const pair=node("div","date-pair");root.append(g,h,pair);
+ let current=todayISO();
+ function display(s,cal){
+  current=s;g.value=s;g.hidden=cal==="hijri";h.hidden=cal!=="hijri";pair.textContent=pairText(s);
+  if(hFmt){
+   const p=hParts(s);hy.value=String(p.y);hm.value=String(p.m);
+   fill(hd,Array.from({length:hDays(p.y,p.m)},(_,i)=>[i+1,i+1]));hd.value=String(p.d);
+  }
+ }
+ g.addEventListener("change",()=>{if(validIso(g.value))onChange(g.value);else display(current,"greg")});
+ function updateH(){
+  if(!hFmt)return;
+  const y=Number(hy.value),m=Number(hm.value),d=Math.min(Number(hd.value)||1,hDays(y,m));
+  const s=hToIso(y,m,d);if(s)onChange(clampIso(s));else display(current,"hijri");
+ }
+ for(const e of [hy,hm,hd])e.addEventListener("change",updateH);
+ return {display};
+}
+load();
+let period="day",ref=todayISO(),entryDate=ref,kind="profit",filter="all",page=1,edit=null;
+const refField=dateField($("refDateField"),"تاريخ الاستعراض",s=>{ref=s;page=1;render()});
+const entryField=dateField($("entryDateField"),"تاريخ العملية",s=>{entryDate=s;entryField.display(entryDate,calendar)});
+function active(group,key,value){
+ for(const b of $(group).querySelectorAll("button")){const on=b.dataset[key]===value;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}
+}
+function setStatus(id,msg,error=false){const s=$(id);s.textContent=msg;s.classList.toggle("error",error)}
+function selectedList(){
+ const [a,b]=bounds(ref,period,calendar);
+ return records.filter(r=>r.date>=a&&r.date<=b);
+}
+function render(){
+ refField.display(ref,calendar);entryField.display(entryDate,calendar);
+ active("calendar","cal",calendar);active("period","period",period);active("kind","kind",kind);active("filter","filter",filter);
+ const [a,b]=bounds(ref,period,calendar);
+ $("rangeLabel").textContent=(a===b?dateText(a,calendar):dateText(a,calendar)+" — "+dateText(b,calendar));
+ $("previous").disabled=shiftDate(ref,period,calendar,-1)===ref;
+ $("next").disabled=shiftDate(ref,period,calendar,1)===ref;
+ const list=selectedList(),t=totals(list);
+ $("net").textContent=signedMoney(t.net);$("net").className="value "+(t.net>0?"profit":t.net<0?"loss":"neutral");
+ $("sumProfit").textContent=money(t.profit);$("sumLoss").textContent=money(t.loss);
+ $("countProfit").textContent=String(t.win);$("countLoss").textContent=String(t.lose);$("countTotal").textContent=String(t.total);
+ $("winRate").textContent=t.rate===null?"—":t.rate.toFixed(1)+"%";
+ renderLedger(list);
+}
+function renderLedger(list){
+ const visible=list.filter(r=>filter==="all"||r.kind===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created||b.id.localeCompare(a.id));
+ const pages=Math.max(1,Math.ceil(visible.length/PAGE_SIZE));page=Math.max(1,Math.min(page,pages));
+ $("ledgerCount").textContent=visible.length+" عملية";
+ const ledger=$("ledger");ledger.replaceChildren();
+ if(!visible.length)ledger.append(node("div","empty","لا توجد عمليات مسجلة في هذه الفترة"));
+ else for(const r of visible.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE)){
+  const row=node("article","record"),info=node("div");
+  const symbol=node("div","record-symbol",r.symbol||"عملية يدوية");symbol.dir="auto";info.append(symbol,node("div","record-date",gText(r.date)+" م"));if(hFmt)info.append(node("div","record-date",hText(r.date)));
+  const val=node("div");val.append(node("div","record-value money "+r.kind,signedMoney(r.kind==="profit"?r.cents:-r.cents)),node("div","record-type",r.kind==="profit"?"مكسب":"خسارة"));
+  const actions=node("div","record-actions");const eb=node("button","small","تعديل"),db=node("button","small danger","حذف");eb.type=db.type="button";eb.addEventListener("click",()=>startEdit(r.id));db.addEventListener("click",()=>deleteRecord(r.id));actions.append(eb,db);
+  row.append(info,val,actions);ledger.append(row);
+ }
+ $("pagination").hidden=pages<=1;$("pageText").textContent=page+" / "+pages;$("pagePrev").disabled=page<=1;$("pageNext").disabled=page>=pages;
+}
+function setKind(k){kind=k;active("kind","kind",kind)}
+function clearEntry(){
+ edit=null;$("symbol").value="";$("amount").value="";setKind("profit");$("entryTitle").textContent="إضافة عملية يدوية";$("save").textContent="حفظ العملية";$("cancelEdit").hidden=true;
+}
+function makeId(){return "r-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2)}
+$("entryForm").addEventListener("submit",e=>{
+ e.preventDefault();const c=cents($("amount").value);
+ if(c===null){setStatus("entryStatus","أدخل مبلغًا موجبًا بالدولار، بمنزلتين عشريتين كحد أقصى.",true);$("amount").focus();return}
+ if(!validIso(entryDate)){setStatus("entryStatus","اختر تاريخًا صحيحًا.",true);return}
+ if(edit===null&&records.length>=MAX_RECORDS){setStatus("entryStatus","بلغ السجل الحد الأقصى. نزّل نسخة احتياطية قبل تنظيم السجل.",true);return}
+ const original=edit===null?null:records.find(r=>r.id===edit);
+ if(edit!==null&&!original){clearEntry();setStatus("entryStatus","لم يعد السجل موجودًا؛ أعد إدخال العملية.",true);return}
+ const r={id:original?original.id:makeId(),date:entryDate,symbol:$("symbol").value.trim().toUpperCase().slice(0,24),kind,cents:c,created:original?original.created:Date.now()};
+ if(original)records=records.map(x=>x.id===r.id?r:x);else records=[r,...records];
+ const ok=persist();ref=entryDate;filter="all";page=1;clearEntry();render();
+ setStatus("entryStatus",ok?"تم حفظ العملية.":"تم تسجيل العملية مؤقتًا؛ نزّل نسخة احتياطية.",!ok);
+});
+function startEdit(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ edit=id;entryDate=r.date;$("symbol").value=r.symbol;$("amount").value=(r.cents/100).toFixed(2);setKind(r.kind);entryField.display(entryDate,calendar);
+ $("entryTitle").textContent="تعديل العملية";$("save").textContent="حفظ التعديل";$("cancelEdit").hidden=false;setStatus("entryStatus","");
+ $("entry").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function deleteRecord(id){
+ if(!records.some(r=>r.id===id)||!confirm("هل تريد حذف هذه العملية فقط؟"))return;
+ records=records.filter(r=>r.id!==id);if(edit===id)clearEntry();persist();render();
+}
+$("cancelEdit").addEventListener("click",()=>{clearEntry();setStatus("entryStatus","تم إلغاء التعديل.")});
+for(const b of $("calendar").querySelectorAll("button")){
+ if(b.dataset.cal==="hijri"&&!hFmt)b.disabled=true;
+ b.addEventListener("click",()=>{if(b.dataset.cal==="hijri"&&!hFmt)return;calendar=b.dataset.cal;try{localStorage.setItem(PREF,calendar)}catch(e){}page=1;render()});
+}
+$("calendarWarning").hidden=!!hFmt;
+for(const b of $("period").querySelectorAll("button"))b.addEventListener("click",()=>{period=b.dataset.period;page=1;render()});
+for(const b of $("kind").querySelectorAll("button"))b.addEventListener("click",()=>setKind(b.dataset.kind));
+for(const b of $("filter").querySelectorAll("button"))b.addEventListener("click",()=>{filter=b.dataset.filter;page=1;render()});
+$("previous").addEventListener("click",()=>{ref=shiftDate(ref,period,calendar,-1);page=1;render()});
+$("next").addEventListener("click",()=>{ref=shiftDate(ref,period,calendar,1);page=1;render()});
+$("today").addEventListener("click",()=>{ref=todayISO();page=1;render()});
+$("pagePrev").addEventListener("click",()=>{page--;renderLedger(selectedList())});
+$("pageNext").addEventListener("click",()=>{page++;renderLedger(selectedList())});
+$("backupExport").addEventListener("click",()=>{
+ try{
+  const blob=new Blob([JSON.stringify({app:"AZIZ-PROFIT-LOSS",version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=node("a");a.href=url;a.download="AZIZ-PROFIT-LOSS-"+todayISO()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  setStatus("backupStatus","تم تجهيز النسخة للتنزيل.");
+ }catch(e){setStatus("backupStatus","تعذر تنزيل النسخة في هذا المتصفح.",true)}
+});
+$("backupImport").addEventListener("click",()=>{$("backupFile").value="";$("backupFile").click()});
+$("backupFile").addEventListener("change",async()=>{
+ const file=$("backupFile").files[0];if(!file)return;
+ try{
+  if(file.size>10000000)throw Error("too large");
+  const doc=JSON.parse(await file.text());if(doc.app!=="AZIZ-PROFIT-LOSS"||doc.version!==1)throw Error("wrong format");
+  const next=validateList(doc.records);
+  if((records.length||readBlocked)&&!confirm("استعادة النسخة ستستبدل جميع العمليات الحالية ("+records.length+"). هل تريد المتابعة؟"))return;
+  records=next;readBlocked=false;const ok=persist();clearEntry();filter="all";page=1;
+  if(records.length){ref=records.reduce((max,r)=>r.date>max?r.date:max,records[0].date)}
+  render();setStatus("backupStatus",ok?"تمت استعادة "+next.length+" عملية.":"استعيدت العمليات لهذه الجلسة فقط؛ الحفظ غير متاح.",!ok);
+ }catch(e){setStatus("backupStatus","الملف غير صالح أو ليس نسخة احتياطية من هذا البرنامج. لم تتغير العمليات.",true)}
+});
+render();
+})();
+</script>
+</body>
+</html>
